@@ -1,0 +1,132 @@
+# =====================================================================
+# 『하얀감염 (White Infection)』 GitHub 공개 배포용 강화 .gitignore
+# 기반 표준: rust-security-gitignore-guard + Steam/Godot/개인정보 탈취 원천 차단
+# =====================================================================
+
+# 1. Rust 빌드 산출물 및 디버그 심볼
+/target/
+**/target/
+**/*.rs.bk
+*.pdb
+*.dwo
+*.exp
+*.lib
+
+# 2. 환경변수 및 API Key / 계정 비밀 파일 (절대 외부 노출 금지)
+.env
+.env.*
+!.env.example
+site.env
+*.env
+!*.env.example
+*secret*
+*secrets*
+*apikey*
+*api_key*
+*api-key*
+*token*
+*credentials*
+*passwd*
+*password*
+!SKILL.md
+!*security_audit*
+!*SECURITY*
+!*보안*
+
+# 3. Steam 계정 · 세션 · 클라우드 · Steamworks SDK 유출 원천 차단
+steam_appid.txt
+**/steam_appid.txt
+steam_api.dll
+steam_api64.dll
+**/steam_api*.dll
+libsteam_api.so
+libsteam_api.dylib
+*steam_autocloud.vdf
+*.vdf
+loginusers.vdf
+config.vdf
+ssfn*
+*steam_account*
+*steam_key*
+*steam_token*
+*steamworks*
+Steam/
+userdata/
+
+# 4. Godot 4 에디터 로컬 캐시 및 서명 자격증명 차단 (export_credentials 평문 암호 보호)
+.godot/
+**/.godot/
+export_credentials.cfg
+**/export_credentials.cfg
+override.cfg
+editor_settings*.tres
+*.import
+
+# 5. 인증서 · 개인키 · 모바일/PC 코드서명 키스토어 · 클라우드/MCP 열쇠
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.der
+*.crt
+keystore.properties
+local.properties
+.aws/
+aws_credentials*
+.ssh/
+id_rsa*
+id_ed25519*
+_MCP 열쇠.txt
+_MCP 문.json
+MCP 열쇠.json
+.netrc
+_netrc
+gh_token*
+github_pat*
+
+# 6. GIS / 외부 플랫폼 API 로컬 열쇠 파일
+vworld_key*
+juso_key*
+topis_key*
+kakao_key*
+naver_key*
+ngrok.yml
+ngrok*.yml
+
+# 7. 비밀 격리 폴더 · 개인 인적사항 금고 · 읽기전용 레퍼런스 · 휴지통 차단
+_비밀(깃 제외)/
+**/_비밀(깃 제외)/
+_비공개_인적사항_금고/
+**/_비공개_인적사항_금고/
+ZERO Sievert/
+**/ZERO Sievert/
+90_Trash/
+**/90_Trash/
+_옛판/
+config.local.*
+*.local.toml
+*.local.json
+
+# 8. 로컬 세이브 · 플레이 텔레메트리 원본 · 데이터베이스 차단
+*.db
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+*.wisave
+*.wal
+session_store/
+playtest_logs/*.json
+playtest_logs/*.jsonl
+
+# 9. OS / 에디터 / 브라우저 임시 파일
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
