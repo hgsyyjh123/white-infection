@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하얀감염 (White Infection) — 대화로 완성해 간 제작 기록</title>
+  <meta name="description" content="비개발자 기획자(작가)와 AI가 나눈 실제 대화 한마디 한마디가 어떻게 하얀감염의 시스템과 화면으로 구현되고 개선되었는지 기록한 11단계 개발 연대기." />
+  <link rel="stylesheet" href="./assets/css/manual.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">하얀감염 White Infection</span>
+        <span class="brand-code">제작 대화 기록</span>
+      </a>
+      <nav class="nav-links" aria-label="문서 이동">
+        <a href="./index.html">공식 설명서 및 미니게임</a>
+        <a href="#ep-start">기획과 첫걸음</a>
+        <a href="#ep-turning">전환점</a>
+        <a href="#ep-combat">전술과 시스템</a>
+        <a href="#ep-visual">도트와 화면 개편</a>
+        <a href="./index.html#download">실행파일 다운로드</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="doc-meta">DEVELOPMENT CHRONICLE // V0.0.01 → V2.2.01</div>
+        <h1>작가의 질문과 지적이 어떻게 한 편의 게임이 되었는가</h1>
+        <p class="hero-lead" style="max-width: 820px;">
+          『하얀감염』은 처음부터 완성된 설계도로 시작하지 않았습니다. 직접 플레이하고 화면을 보며 던진 작가의 짧은 질문, 날카로운 꾸중, 그리고 "조금 불편하더라도 진짜 전술 게임다워야 한다"는 아이디어들이 한 단계씩 쌓여 지금의 모습으로 진화한 실제 대화 기록입니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./index.html#web-demo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            완성된 웹 미니게임 바로 해보기
+          </a>
+          <a class="btn btn-secondary" href="./index.html">
+            공식 작전 설명서로 돌아가기
+          </a>
+        </div>
+
+        <div class="chapter-jump-bar" aria-label="단계별 바로가기">
+          <a class="chapter-pill" href="#ep01"><span>01</span> 10개 단위 모바일 검수판</a>
+          <a class="chapter-pill" href="#ep02"><span>02</span> 가변 총기 칸수와 식당·캠핑카</a>
+          <a class="chapter-pill" href="#ep03"><span>03</span> "거짓말하지 마" 검증 원칙 수립</a>
+          <a class="chapter-pill" href="#ep04"><span>04</span> 정중앙 카메라와 이중 원 분대 회피</a>
+          <a class="chapter-pill" href="#ep05"><span>05</span> 실물 탄창 순환과 빈사 동료 업기</a>
+          <a class="chapter-pill" href="#ep06"><span>06</span> 10대 전술 장비 선별 승인</a>
+          <a class="chapter-pill" href="#ep07"><span>07</span> 비트맵 미니맵과 폭발 버그 수정</a>
+          <a class="chapter-pill" href="#ep08"><span>08</span> 디자인소스 도트 그래픽 입히기</a>
+          <a class="chapter-pill" href="#ep09"><span>09</span> 1.8초 노출 딜레이와 드래그 파밍</a>
+          <a class="chapter-pill" href="#ep10"><span>10</span> 화면 전면 개편과 타격감 완성</a>
+          <a class="chapter-pill" href="#ep11"><span>11</span> 개인정보 차단과 비개발자 눈높이 공개</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Episodes -->
+    <section id="ep-start" class="section">
+      <div class="container">
+        <div class="timeline-list">
+
+          <!-- EP 01 -->
+          <article id="ep01" class="episode-card">
+            <div class="episode-top">
+              <span class="ep-badge">EP.01 · V0.0.00 → V0.0.01</span>
+              <span class="ep-date">기획 출발 · 구조 설계</span>
+            </div>
+            <h2 class="episode-title">무작정 코드부터 짜지 말고, 폰에서도 볼 수 있게 10개씩 묶어서 물어봐 줘</h2>
+            <div class="dialogue-grid">
+              <div class="quote-box">
+                <span class="speaker-label">작가의 요청</span>
+                <p>
+                  "처음부터 코드는 짜지 말고 먼저 기본 구조를 분석해 100개 체크리스트를 만들어 줘. 그리고 나중에 안드로이드 폰으로도 이식할 수 있는지 먼저 확인해 줘. 지금 승인 목록은 너무 복잡하니 10개 단위로 묶어 요약해서 내가 폰 화면에서도 의견을 적고 승인할 수 있게 만들어 줘."
+                </p>
+              </div>
+              <div class="result-box">
+                <span class="result-label">대화가 바꾼 결과</span>
+                <ul class="result-list">
+                  <li><strong>PC·모바일 공용 구조 확정</strong>: 나중에 다시 만들 필요가 없도록 처음부터 키보드, 패드, 스마트폰 터치 화면을 모두 지원하는 단일 게임 뼈대를 세웠습니다.</li>
+                  <li><strong>10개 묶음 문답 보드 제작</strong>: 수백 줄의 복잡한 계획서 대신, 스마트폰에서도 버튼을 눌러 [승인 / 조건부 수정 / 보류]를 고르고 코멘트를 남길 수 있는 검수 보드로 기획 방식을 바꿨습니다.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="before-after-strip">
+              <div class="ba-before">개선 전: 한눈에 읽기 힘든 방대한 기능 나열표</div>
+              <div class="ba-arrow">→</div>
+              <div class="ba-after">개선 후: 10개씩 끊어 묻고 답하며 방향을 정하는 단계별 문답 방식</div>
+            </div>
+          </article>
+
+          <!-- EP 02 -->
+          <article id="ep02" class="episode-card">
+            <div class="episode-top">
+              <span class="ep-badge">EP.02 · V0.0.02 → V0.1.16</span>
+              <span class="ep-date">1·2차 기획 문답 반영</span>
+            </div>
+            <h2 class="episode-title">긴 소음기를 끼우면 가방 칸수도 늘어나야지, 식당이랑 캠핑카도 살려보자</h2>
+            <div class="dialogue-grid">
+              <div class="quote-box">
+                <span class="speaker-label">작가의 아이디어와 첫 실행 제보</span>
+                <p>
+                  "원작에선 공략을 보면 아무도 식당을 안 지어. 식당 특식을 먹어야만 4인 분대 전체 체력·스태미나 보너스를 받게 하자. 총도 긴 소음기를 끼면 8칸에서 10칸으로 늘어나고, 초반엔 큰 저격총을 들면 보조무기를 못 들게 제한해야 한 무기만 쓰는 걸 막을 수 있어. 아, 그리고 방금 만든 실행 파일(.bat)이 켜졌다가 그냥 꺼져!"
+                </p>
+              </div>
+              <div class="result-box">
+                <span class="result-label">대화가 바꾼 결과</span>
+                <ul class="result-list">
+                  <li><strong>부착물에 따라 크기가 변하는 총기</strong>: 소음기·개머리판을 달면 실제 가방 차지 칸수가 변하고, 초반 무장 한도(12칸) 안에서는 무거운 저격총과 보조무기를 동시에 못 들도록 구현했습니다.</li>
+                  <li><strong>버려지던 시설의 부활</strong>: 식당 25종 특식 만찬, 최대 3대까지 운영하는 이동식 캠핑카(실내 가구 배치·소등 시 빛나는 백화 시료 감식·세력 위장 마네킹 환복), 3일 방치 시 옆 구역으로 번지는 백화 전염 규칙을 세웠습니다.</li>
+                  <li><strong>실행 창 꺼짐 즉시 해결</strong>: 윈도우 한글 폴더 이름 때문에 실행 창이 닫히던 원인을 찾아내, 어떤 한글 폴더에서도 한 번에 켜지도록 실행 방식을 고쳤습니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- EP 03 -->
+          <article id="ep03" class="episode-card">
+            <div id="ep-turning"></div>
+            <div class="episode-top">
+              <span class="ep-badge">EP.03 · V1.0.01 → V1.5.01</span>
+              <span class="ep-date">프로젝트 최대 전환점</span>
+            </div>
+            <h2 class="episode-title">"잠깐, 제로시버트에 캠핑카가 없는데. 거짓말하지 마"</h2>
+            <div class="dialogue-grid">
+              <div class="quote-box">
+                <span class="speaker-label">작가의 뼈아픈 일침</span>
+                <p>
+                  "잠깐, 원본 대조 검토는 원본 게임을 분석한 기준을 말하는 거야. 원본에 캠핑카가 없는데 왜 거기 들어가 있어? 거짓말하지 마."
+                </p>
+              </div>
+              <div class="result-box">
+                <span class="result-label">대화가 바꾼 결과</span>
+                <ul class="result-list">
+                  <li><strong>기준 섞기 전면 금지</strong>: '기본 슈터로서 갖춰야 할 원작의 탄탄한 기본기'와 '하얀감염만의 새로운 창작 시스템(캠핑카·4인 분대·백화 전염)'을 섞어서 대충 점수를 매기던 잘못을 즉시 바로잡았습니다.</li>
+                  <li><strong>눈으로 확인한 것만 보고하는 철칙 수립</strong>: 이 대화 이후로 매 버전마다 실제로 프로그램을 돌려 테스트 통과 기록과 실제 창이 뜨는 것까지 확인하지 않으면 절대 '완료'라고 말하지 않는 검증 규칙이 자리 잡았습니다.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="before-after-strip">
+              <div class="ba-before">개선 전: 창작 기능까지 섞어 부풀려진 자체 평가</div>
+              <div class="ba-arrow">→</div>
+              <div class="ba-after">개선 후: 기본기 검증과 창작 요소를 엄격히 분리하고 실제 구동 로그로만 증명</div>
+            </div>
+          </article>
+
+          <!-- EP 04 -->
+          <article id="ep04" class="episode-card">
+            <div id="ep-combat"></div>
+            <div class="episode-top">
+              <span class="ep-badge">EP.04 · V1.6.01</span>
+              <span class="ep-date">화면 · 분대 대형 · 25등분 타점 대수술</span>
+            </div>
+            <h2 class="episode-title">캐릭터는 언제나 화면 한가운데! 팀원이 가만히 굳어 있으면 총알을 어떻게 피해?</h2>
+            <div class="dialogue-grid">
+              <div class="quote-box">
+                <span class="speaker-label">작가의 핵심 설계 지시</span>
+                <p>
+                  "화면 중심에 내 캐릭터가 고정된 채 배경이 움직여야 하고, 맵 끝 모서리에 가도 바깥에 가상 타일을 둬서 캐릭터가 가운데를 벗어나면 안 돼. 그리고 내 주변 원과 팀원의 원이 겹치는 범위 안에서 팀원이 스스로 엄폐하고 총알을 피해야지! 내가 뛰어서 원이 멀어지면 팀원은 공격을 딱 멈추고 최단거리로 따라붙게 해. 또 캐릭터 1칸을 5×5(25등분)로 쪼개서 머리 150%, 몸통 100%, 스치는 외곽 70%로 판정하고 피가 튀는 방향으로 저격수 위치를 찾게 하자."
+                </p>
+              </div>
+              <div class="result-box">
+                <span class="result-label">대화가 바꾼 결과</span>
+                <ul class="result-list">
+                  <li><strong>정중앙 고정 오픈월드와 영구 지형 유지</strong>: 65,536타일 오픈월드부터 256타일 캠핑카까지 5단계 맵 규격을 고정하고, 한 번 지나가며 만들어진 지형과 엄폐물은 그 구역을 떠날 때까지 사라지지 않게 만들었습니다.</li>
+                  <li><strong>살아 움직이는 이중 원 분대 AI</strong>: 팀원들이 원이 겹치는 거리 안에서 날아오는 적 총알 옆으로 몸을 피하고, 플레이어가 전력 질주하면 사격을 멈추고 전력으로 따라붙어 낙오를 막습니다.</li>
+                  <li><strong>캠핑카 단독 입장과 일시 해제</strong>: 캠핑카에는 플레이어만 먼저 들어가고, 필요한 팀원만 안으로 불러 휴식이나 작업을 맡기면 밖으로 나갈 때 따라 나오지 않고 차 안에서 쉬게 됩니다.</li>
+                  <li><strong>25등분 미세 타점과 탄도 혈흔</strong>: 빠르게 움직이면 총알이 몸 외곽을 스치거나 빗나가며, 맞았을 때 바닥에 남는 핏자국 방향으로 보이지 않는 저격수의 위치를 역추적할 수 있게 되었습니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- EP 05 -->
+          <article id="ep05" class="episode-card">
+            <div class="episode-top">
+              <span class="ep-badge">EP.05 · V1.7.01</span>
+              <span class="ep-date">실물 탄창과 동료 구출의 긴장감</span>
+            </div>
+            <h2 class="episode-title">총알 속도는 2.5배 빠르게! 자동 충전 말고 불편한 진짜 탄창 교체와 동료 업기를 넣자</h2>
+            <div class="dialogue-grid">
+              <div class="quote-box">
+                <span class="speaker-label">작가의 디테일 설계</span>
+                <p>
+                  "총알이 너무 느려. 지금보다 2.5배는 빨라야 거리를 두고 싸우지! 스코프 배율만큼 화면 밖 멀리까지 볼 수 있게 하고. 그리고 우린 조금 불편한 탄창 시스템을 넣을 거야. 10발 쏘고 재장전하면 마법처럼 채워지는 게 아니라, 미리 채워둔 B탄창(30발)으로 바뀌고 다시 바꾸면 아까 20발 남았던 A탄창으로 돌아오게! 빈 탄창엔 가방에서 총알을 끌어다 놓으면 가방이 닫히며 4초 동안 손으로 탄을 채워 넣는 거지. 또 팀원이 쓰러지면 10분 안에 소생키트를 찾거나 직접 들쳐 업고(이속 30% 감소) 기지로 데려와야 살릴 수 있게 하자!"
+                </p>
+              </div>
+              <div class="result-box">
+                <span class="result-label">대화가 바꾼 결과</span>
+                <ul class="result-list">
+                  <li><strong>시원해진 교전 거리와 스코프 관측</strong>: 총알 속도를 2.5배 높이고 우클릭 스코프 조준 시 통상 화면 너머 멀리 있는 적 거점까지 시야가 밀려 나가도록 바꿨습니다.</li>
+                  <li><strong>출격 전 준비가 생사를 가르는 실물 탄창</strong>: 기지에서 미리 예비 탄창에 총알을 채워 나가지 않으면 교전 한복판에서 4초 동안 무방비로 탄을 눌러 담아야 하는 묵직한 현실감이 생겼습니다.</li>
+                  <li><strong>쓰러진 전우를 업고 달리는 탈출극</strong>: 소생키트가 떨어졌을 때 빈사 상태인 동료를 등에 업고(공격 불가) 다른 동료들의 엄호를 받으며 맵 경계를 넘어 귀환하거나, 야전 쉘터를 청소해 기지화한 뒤 침대에 눕혀 생존 시간을 40분으로 늘리는 드라마틱한 구출 플레이가 완성되었습니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- EP 06 -->
+          <article id="ep06" class="episode-card">
+            <div class="episode-top">
+              <span class="ep-badge">EP.06 · V1.8.01</span>
+              <span class="ep-date">전술 깊이 확장</span>
+            </div>
+            <h2 class="episode-title">게임이 너무 복잡해지지 않게, 꼭 필요한 전술 장치 10가지만 먼저 넣자</h2>
+            <div class="dialogue-grid">
+              <div class="quote-box">
+                <span class="speaker-label">작가의 선별 승인</span>
+                <p>
+                  "제안한 20가지 요소 중 지금 전투의 재미를 바로 살려주는 첫 번째 묶음 10가지만 승인할게. 나머지 10개는 나중을 위해 보류로 두자."
+                </p>
+              </div>
+              <div class="result-box">
+                <span class="result-label">대화가 바꾼 결과</span>
+                <ul class="result-list">
+                  <li><strong>은신과 돌파의 선택지 완성</strong>: 소음기+아음속탄 조합(총성 범위 대폭 축소, 단 연발 시 과열 파손), 적 시야를 가리는 연막탄, 약실 +1발 장전과 탄창 무게로 잔탄을 가늠하는 점검 기능이 추가되었습니다.</li>
+                  <li><strong>부상과 심리전</strong>: 다리 골절 시 부목·진통제 처치, 스코프 조준 시 숨참기 고정, 밤길을 밝히지만 적에게 내 위치도 더 멀리 들키는 손전등, 부비트랩 해체와 크레모아 지뢰 설치, 전세가 기울면 총을 버리고 항복하는 적군 AI가 구현되었습니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- EP 07 -->
+          <article id="ep07" class="episode-card">
+            <div class="episode-top">
+              <span class="ep-badge">EP.07 · V1.9.01</span>
+              <span class="ep-date">직접 플레이 후 피드백</span>
+            </div>
+            <h2 class="episode-title">미니맵이 그림 지도로 있어야 길을 찾지! 그리고 폭발 드럼통 데미지가 안 들어가</h2>
+            <div class="dialogue-grid">
+              <div class="quote-box">
+                <span class="speaker-label">작가의 플레이 후 지적</span>
+                <p>
+                  "지금은 큰 월드맵만 있어서 답답해. 현재 맵 안에 다음 맵으로 가는 출구가 어딘지, 이번에 생성된 지형이 어떻게 생겼는지 그림 형태의 미니맵으로 보여줘야지. 쉘터는 활성화했을 때만 표시하고 미니던전도 표시해 줘. 그리고 빨간 폭발 배럴은 터질 때 실제로 적한테 데미지가 안 들어가! 내가 플레이하면 기록이 남아서 다음 업데이트 때 자동으로 문제점을 점검하는 장치도 만들어 줘."
+                </p>
+              </div>
+              <div class="result-box">
+                <span class="result-label">대화가 바꾼 결과</span>
+                <ul class="result-list">
+                  <li><strong>실시간 지형 비트맵 미니맵과 직접 찍는 핑</strong>: 도로, 철길, 건물 벽, 동서남북 출구, 미니던전, 그리고 기지화를 마친 쉘터가 한눈에 찍히는 미니맵을 우상단과 지도 창에 넣었고, 지도를 클릭해 나만의 표시(핑)를 남길 수 있게 했습니다.</li>
+                  <li><strong>드럼통 연쇄 폭발 버그 해결</strong>: 2.5배 빨라진 총알이 드럼통을 한 프레임 만에 스쳐 지나가던 판정 문제를 찾아 고쳐, 한 발만 맞춰도 주변 드럼통까지 연쇄 대폭발하며 적들을 쓸어버리도록 수정했습니다.</li>
+                  <li><strong>자동 플레이 검수 기록기 장착</strong>: 플레이하는 동안 명중률, 탄창 부족 횟수, 폭발 피해량 등을 조용히 기록해 다음 개선 포인트를 뽑아주는 12항목 자동 검수표를 만들었습니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- EP 08 -->
+          <article id="ep08" class="episode-card">
+            <div id="ep-visual"></div>
+            <div class="episode-top">
+              <span class="ep-badge">EP.08 · V2.0.01</span>
+              <span class="ep-date">비주얼 생동감 부여</span>
+            </div>
+            <h2 class="episode-title">네모난 임시 도형 대신, 디자인소스방에 모아둔 도트 그림들을 입혀볼까?</h2>
+            <div class="dialogue-grid">
+              <div class="quote-box">
+                <span class="speaker-label">작가의 요청</span>
+                <p>
+                  "디자인소스방 참고해서 에셋 소스를 게임에 실제로 적용해 봐줄래?"
+                </p>
+              </div>
+              <div class="result-box">
+                <span class="result-label">대화가 바꾼 결과</span>
+                <ul class="result-list">
+                  <li><strong>전체 화면 도트 그래픽 전환</strong>: 아스팔트 도로와 중앙선, 철길, 백화 포자 나무, 병원·검문소·오두막 건물, 캠핑카 실내 2.5D 가구 32종, 8방향으로 몸을 돌리는 대원들과 조준 방향을 따라 회전하는 총기, 7종류의 백화 감염체까지 모두 자체 도트 그래픽으로 생명을 얻었습니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- EP 09 -->
+          <article id="ep09" class="episode-card">
+            <div class="episode-top">
+              <span class="ep-badge">EP.09 · V2.1.01</span>
+              <span class="ep-date">장거리 교전 밸런스와 드래그 파밍</span>
+            </div>
+            <h2 class="episode-title">아군이 쏘는 거리만큼 적도 날 발견해야지! 대신 1.8초 피할 시간을 주자</h2>
+            <div class="dialogue-grid">
+              <div class="quote-box">
+                <span class="speaker-label">작가의 밸런스 조율 및 협업 지시</span>
+                <p>
+                  "적군이 아군을 발견하는 범위가 너무 좁아. 아군이 총을 쏘는 거리만큼은 적도 감지 범위가 넓어져야 공정하지. 대신 발견하자마자 바로 쏘면 억울하니까 1.8초 이상 시야에 노출되었을 때 공격하는 딜레이를 두자. 아이템도 마우스로 끌어다 놓아 정리하고 창 위치도 옮길 수 있게 해줘. 그리고 다른 AI(클로드)도 이어서 개발할 수 있게 작업지시서를 정리해 줘."
+                </p>
+              </div>
+              <div class="result-box">
+                <span class="result-label">대화가 바꾼 결과</span>
+                <ul class="result-list">
+                  <li><strong>쫄깃한 1.8초 엄폐 총격전 완성</strong>: 적들도 멀리서부터 우리 분대원 모두를 포착해 노란 조준선과 1.8초 게이지를 채우며, 1.8초가 되기 전에 벽 뒤로 숨거나 연막탄을 던지면 조준이 풀리는 전술 공방이 완성되었습니다.</li>
+                  <li><strong>끌어다 놓는 2열 가방 파밍과 창 이동</strong>: 적을 쓰러뜨리면 그 자리에 전리품 가방이 떨어져 돋보기로 하나씩 열리며, 마우스로 물건을 집어 R키로 돌려가며 내 가방에 차곡차곡 넣을 수 있게 되었습니다. 모든 팝업 창과 미니맵도 상단바를 잡고 원하는 위치로 옮길 수 있습니다.</li>
+                  <li><strong>이어달리기 작업지시서 완성</strong>: 어떤 작업자가 이어받아도 규칙이 깨지지 않도록 모든 구조와 약속을 정리한 인계 문서를 구축했습니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- EP 10 -->
+          <article id="ep10" class="episode-card">
+            <div class="episode-top">
+              <span class="ep-badge">EP.10 · V2.2.01</span>
+              <span class="ep-date">타격감 · 적 병과 분화 · 화면 전면 개편</span>
+            </div>
+            <h2 class="episode-title">복잡한 개발용 단추들을 걷어내고, 누가 켜도 바로 몰입되는 진짜 게임 화면으로!</h2>
+            <div class="dialogue-grid">
+              <div class="quote-box">
+                <span class="speaker-label">이어달리기 목표 ("게임이 진짜 재미있어질 때까지")</span>
+                <p>
+                  "지금까지 만든 탄탄한 시스템 위에서, 화면을 가리던 개발자용 숫자판과 영문 코드 이름을 싹 걷어내고 총 쏘는 손맛과 상인 거래까지 직관적으로 다듬자!"
+                </p>
+              </div>
+              <div class="result-box">
+                <span class="result-label">개선된 결과 (아래 전/후 비교 사진)</span>
+                <ul class="result-list">
+                  <li><strong>전장을 가리지 않는 깔끔한 화면</strong>: 양옆을 덮고 있던 수십 개의 테스트 버튼을 숨기고 꼭 필요한 체력·탄창·미니맵·목표만 네 귀퉁이에 단정하게 배치했습니다.</li>
+                  <li><strong>영어 코드명 대신 한글 말풍선과 상인 드래그 매매</strong>: 가방 아이템에 마우스를 올리면 친절한 한글 설명이 뜨고, 상인 창에서도 물건을 끌어다 놓아 사고팔 수 있게 통일했습니다.</li>
+                  <li><strong>확실한 총격 손맛과 적 병과 분화</strong>: 총구 불꽃, 바닥에 튀어 남는 황동 탄피, 헤드샷 십자 표시, 32종 효과음, 그리고 돌격 소총수·근접 산탄병·빨간 레이저 저격수로 나뉜 적 부대가 전장을 채웠습니다.</li>
+                </ul>
+              </div>
+            </div>
+
+            <figure class="compare-shot">
+              <img src="./assets/devlog/cmp_01_title.png" alt="첫 화면 개선 전후 비교" loading="lazy" />
+              <figcaption>
+                <span>첫 화면의 변화 — 딱딱한 점검표(좌)에서 밤의 서울과 분대·감염체가 걸어오는 타이틀 화면(우)으로</span>
+                <span>V2.1 → V2.2</span>
+              </figcaption>
+            </figure>
+
+            <figure class="compare-shot">
+              <img src="./assets/devlog/cmp_11_raid.png" alt="레이드 전투 화면 개선 전후 비교" loading="lazy" />
+              <figcaption>
+                <span>레이드 전투 화면의 변화 — 양옆 개발 패널을 걷어내어 시원해진 전장과 네 귀퉁이 전술 HUD</span>
+                <span>V2.1 → V2.2</span>
+              </figcaption>
+            </figure>
+
+            <figure class="compare-shot">
+              <img src="./assets/devlog/cmp_04_bag.png" alt="가방 화면 개선 전후 비교" loading="lazy" />
+              <figcaption>
+                <span>가방 화면의 변화 — 영어 내부 코드명을 없애고 그림 아이콘과 한글 제원 말풍선 적용</span>
+                <span>V2.1 → V2.2</span>
+              </figcaption>
+            </figure>
+
+            <figure class="compare-shot">
+              <img src="./assets/devlog/cmp_05_trader.png" alt="보급 상인 화면 개선 전후 비교" loading="lazy" />
+              <figcaption>
+                <span>보급 상인의 변화 — 버튼 2개뿐이던 창에서 내 가방과 상인 매대를 오가며 끌어다 사고파는 직거래 창으로</span>
+                <span>V2.1 → V2.2</span>
+              </figcaption>
+            </figure>
+          </article>
+
+          <!-- EP 11 -->
+          <article id="ep11" class="episode-card">
+            <div class="episode-top">
+              <span class="ep-badge">EP.11 · 웹 공개 완성</span>
+              <span class="ep-date">보안 수립 · 웹 미니게임 · 눈높이 소통</span>
+            </div>
+            <h2 class="episode-title">"내 스팀·개인정보는 절대 안 새게 막고, 외계어 말고 쉽게 인터넷에 올려줘!"</h2>
+            <div class="dialogue-grid">
+              <div class="quote-box">
+                <span class="speaker-label">작가의 마지막 요청과 일침</span>
+                <p>
+                  "게임 소개 설명서를 웹 문서로 만들어 깃허브에 올리고, 옛날 플래시 게임처럼 페이지 안에서 가볍게 바로 해볼 수 있게 넣고 본편 실행파일도 받을 수 있게 해줘. 단, 내 API 키나 스팀 계정 정보가 절대 유출되지 않게 보안 대책부터 먼저 세우고! ... 그리고 나 비개발자인데 좀 도와줘, 이 외계어들은 뭐야. 왜 이렇게 복잡해!"
+                </p>
+              </div>
+              <div class="result-box">
+                <span class="result-label">대화가 완성한 최종 모습</span>
+                <ul class="result-list">
+                  <li><strong>스팀·비밀키·개인 폴더 완벽 차단</strong>: 개인 정보나 스팀 관련 파일은 아예 인터넷 보관함에 근처도 못 가도록 자동 검문소를 먼저 세웠습니다.</li>
+                  <li><strong>설명서 + 바로 켜지는 미니게임 + 무설치 본편 합체</strong>: 웹페이지를 열자마자 0.1초 만에 페이지 안에서 미니게임으로 핵심 전투와 드래그 파밍을 맛보고, 아래 버튼 하나로 고도 엔진이나 스팀이 없는 컴퓨터에서도 바로 켜지는 본편 실행파일을 받을 수 있게 묶었습니다.</li>
+                  <li><strong>어려운 용어 없는 원클릭 개통</strong>: 복잡한 명령어 대신 빈 방 이름 하나만 만든 뒤 업로드부터 인터넷 홈페이지 개통 스위치까지 깔끔하게 마무리해 지금 보고 계신 사이트가 열렸습니다.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="download-panel" style="margin-top: 40px;">
+          <div>
+            <h3 style="margin: 0 0 8px; font-size: 20px;">대화로 만들어진 결과물을 지금 직접 플레이해 보세요</h3>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 14px;">
+              설치 없이 브라우저에서 바로 미니게임을 체험하거나, Windows 본편 단독 실행파일을 내려받아 전체 시스템을 즐기실 수 있습니다.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end;">
+            <a class="btn btn-primary" href="./index.html#web-demo">웹 미니게임 바로 실행</a>
+            <a class="btn btn-secondary" href="./index.html#download">본편 실행파일 받기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>하얀감염 (White Infection) — 작가와 AI의 협업 개발 기록 (V0.0.01 ~ V2.2.01)</span>
+      <a href="./index.html" style="color: var(--accent-amber);">← 공식 작전 설명서 및 미니게임으로 돌아가기</a>
+    </div>
+  </footer>
+</body>
+</html>

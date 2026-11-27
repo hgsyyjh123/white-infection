@@ -1,6 +1,10 @@
 # 하얀감염 (White Infection) — 공식 게임 소개서 · 웹 전술 체험판 · 독립 실행 패키지 (`V2.2.01`)
 
-백화 포자로 봉쇄된 서울에서 4인 분대를 지휘해 자원을 회수하고 귀환하는 탑다운 전술 익스트랙션 슈터 **『하얀감염 (White Infection)』**의 공식 HTML 작전 설명서, 브라우저 내장 경량 미니게임, 그리고 Godot `4.7.2` + `100% Pure Rust` Windows 독립 실행파일 배포 저장소입니다.
+백화 포자로 봉쇄된 서울에서 4인 분대를 지휘해 자원을 회수하고 귀환하는 탑다운 전술 익스트랙션 슈터 **『하얀감염 (White Infection)』**의 공식 HTML 작전 설명서, 브라우저 내장 경량 미니게임, 제작 대화 기록, 그리고 Godot `4.7.2` + `100% Pure Rust` Windows 독립 실행파일 배포 저장소입니다.
+
+### 🌐 바로 열람하기 (웹페이지)
+- **공식 게임 설명서 & 바로 실행 미니게임**: https://hgsyyjh123.github.io/white-infection/
+- **작가와 AI의 대화로 진화한 11단계 제작 일지**: https://hgsyyjh123.github.io/white-infection/devlog.html
 
 ---
 

@@ -650,3 +650,215 @@ kbd {
     display: none;
   }
 }
+
+
+/* ==========================================================================
+ * Devlog Conversation Chronicle Styles (devlog.html)
+ * ========================================================================== */
+.chapter-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  margin-top: 24px;
+}
+
+.chapter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-hairline);
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.chapter-pill:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--accent-amber);
+  color: var(--text-primary);
+}
+
+.chapter-pill span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-amber);
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.episode-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 28px;
+  position: relative;
+}
+
+.episode-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ep-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-amber);
+}
+
+.ep-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.episode-title {
+  margin: 0 0 20px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.dialogue-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.quote-box {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-amber);
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.speaker-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-amber);
+  font-weight: 600;
+}
+
+.quote-box p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-primary);
+  line-height: 1.65;
+}
+
+.result-box {
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--status-safe);
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--status-safe);
+  font-weight: 600;
+}
+
+.result-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result-list strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.before-after-strip {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.ba-before {
+  color: var(--text-muted);
+}
+
+.ba-arrow {
+  font-family: var(--font-mono);
+  color: var(--accent-amber);
+}
+
+.ba-after {
+  color: var(--text-primary);
+}
+
+.compare-shot {
+  margin: 20px 0 0;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.compare-shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.compare-shot figcaption {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 920px) {
+  .dialogue-grid,
+  .before-after-strip {
+    grid-template-columns: 1fr;
+  }
+}
